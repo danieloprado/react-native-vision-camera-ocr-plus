@@ -33,10 +33,20 @@ export function createTextRecognitionPlugin(
     throw new Error(LINKING_ERROR);
   }
   return {
-    scanText: (frame: Frame): Text => {
+    scanText: (frame: Frame, options?: TextRecognitionOptions): Text => {
       'worklet';
       // @ts-ignore
-      return plugin.call(frame) as Text;
+      return plugin.call(frame, {
+        ...(options ?? {}),
+        ...(options?.scanRegion && {
+          scanRegion: {
+            left: parseFloat(options.scanRegion.left),
+            top: parseFloat(options.scanRegion.top),
+            width: parseFloat(options.scanRegion.width),
+            height: parseFloat(options.scanRegion.height),
+          },
+        })
+      }) as Text;
     },
   };
 }

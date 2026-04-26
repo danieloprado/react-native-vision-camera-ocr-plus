@@ -67,16 +67,22 @@ class RNVisionCameraOCRPlugin(proxy: VisionCameraProxy, options: Map<String, Any
         }
         frameSkipCount = 0
         isProcessing = true
+
+        var argScanRegion = arguments?.get("scanRegion") as Map<*, *>?
+
+        if (argScanRegion == null) {
+            argScanRegion = scanRegion
+        }
         
         return try {
             var image: InputImage? = null
-            if (scanRegion != null) {
+            if (argScanRegion != null) {
                 var bitmap: Bitmap? = BitmapUtils.getBitmap(frame)
                 if (bitmap == null) return null
-                val left = (scanRegion!!["left"] as Double) / 100.0 * bitmap.width
-                val top = (scanRegion!!["top"] as Double) / 100.0 * bitmap.height
-                val width = (scanRegion!!["width"] as Double) / 100.0 * bitmap.width
-                val height = (scanRegion!!["height"] as Double) / 100.0 * bitmap.height
+                val left = (argScanRegion!!["left"] as Double) / 100.0 * bitmap.width
+                val top = (argScanRegion!!["top"] as Double) / 100.0 * bitmap.height
+                val width = (argScanRegion!!["width"] as Double) / 100.0 * bitmap.width
+                val height = (argScanRegion!!["height"] as Double) / 100.0 * bitmap.height
                 bitmap = Bitmap.createBitmap(
                     bitmap,
                     left.toInt(),

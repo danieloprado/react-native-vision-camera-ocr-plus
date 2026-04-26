@@ -122,7 +122,7 @@ export type CameraTypes = {
 
 export type ScanTextConfig = { scanRegion: ScanRegion };
 export type TextRecognitionPlugin = {
-  scanText: (frame: Frame, config?: ScanTextConfig) => Text;
+  scanText: (frame: Frame, config?: Pick<ScanTextConfig, 'scanRegion'>) => Text;
 };
 export type TranslatorPlugin = {
   translate: (frame: Frame) => string;
